@@ -31,6 +31,8 @@ public class LegacyCombatCommand extends BukkitCommand {
                     .append(mm.deserialize("<br><gray>General:"))
                     .append(this.getValueMessage(mm, "debug", LegacyCombat.CONFIG.debug))
                     .append(this.getValueMessage(mm, "attack-frequency", LegacyCombat.CONFIG.attackFrequency))
+                    .append(this.getValueMessage(mm, "dynamic-hitreg", LegacyCombat.CONFIG.dynamicHitreg))
+                    .append(this.getValueMessage(mm, "dynamic-hitreg-margin", LegacyCombat.CONFIG.dynamicHitregMargin))
                     .append(this.getValueMessage(mm, "projectile-tick-time", LegacyCombat.CONFIG.projTickTime))
                     .append(this.getValueMessage(mm, "rod-velocity", LegacyCombat.CONFIG.rodVelocity))
                     .append(this.getValueMessage(mm, "inflate-hitboxes", LegacyCombat.CONFIG.inflateHitboxes))
@@ -67,6 +69,8 @@ public class LegacyCombatCommand extends BukkitCommand {
         switch (args[0].toLowerCase()) {
             case "debug" -> LegacyCombat.CONFIG.debug = Boolean.parseBoolean(args[1]);
             case "attack-frequency" -> LegacyCombat.CONFIG.attackFrequency = getValueInt(args[1]);
+            case "dynamic-hitreg" -> LegacyCombat.CONFIG.dynamicHitreg = Boolean.parseBoolean(args[1]);
+            case "dynamic-hitreg-margin" -> LegacyCombat.CONFIG.dynamicHitregMargin = getValueInt(args[1]);
             case "projectile-tick-time" -> LegacyCombat.CONFIG.projTickTime = getValueInt(args[1]);
             case "rod-velocity" -> LegacyCombat.CONFIG.rodVelocity = getValueDouble(args[1]);
             case "inflate-hitboxes" -> LegacyCombat.CONFIG.inflateHitboxes = (float) getValueDouble(args[1]);
@@ -118,6 +122,8 @@ public class LegacyCombatCommand extends BukkitCommand {
                     "reload",
                     "debug",
                     "attack-frequency",
+                    "dynamic-hitreg",
+                    "dynamic-hitreg-margin",
                     "projectile-tick-time",
                     "rod-velocity",
                     "inflate-hitboxes",
