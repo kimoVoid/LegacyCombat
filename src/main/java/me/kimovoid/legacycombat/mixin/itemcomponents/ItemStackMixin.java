@@ -25,14 +25,7 @@ public abstract class ItemStackMixin {
     @Shadow public abstract DataComponentMap getComponents();
 
     @Inject(
-            method = {
-                    "<init>(Lnet/minecraft/world/level/ItemLike;)V",
-                    "<init>(Lnet/minecraft/core/Holder;)V",
-                    "<init>(Lnet/minecraft/world/level/ItemLike;I)V",
-                    "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/DataComponentPatch;)V",
-                    "<init>(Ljava/lang/Void;)V",
-                    "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V"
-            },
+            method = "<init>*",
             at = @At("TAIL")
     )
     private void applyComponents(CallbackInfo ci) {
@@ -47,8 +40,15 @@ public abstract class ItemStackMixin {
             /* This is before config is loaded so we don't apply the component yet */
         }
 
+        Item item;
+        try {
+            item = this.getItem();
+        } catch (Exception ex) {
+            return;
+        }
+
         /* Sword blocking */
-        if (this.getItem() != null && this.getItem().getDescriptionId().contains("sword")) {
+        if (item != null && item.getDescriptionId().contains("sword")) {
             if (!this.getComponents().has(DataComponents.CONSUMABLE)) {
                 Consumable consumableComponent = Consumable.builder().consumeSeconds(Float.MAX_VALUE).animation(ItemUseAnimation.BLOCK).build();
                 this.applyComponents(DataComponentPatch.builder().set(DataComponents.CONSUMABLE, consumableComponent).build());
@@ -56,7 +56,7 @@ public abstract class ItemStackMixin {
         }
 
         /* Ender pearl cooldown */
-        if (this.getItem() != null && this.getItem() instanceof EnderpearlItem) {
+        if (item instanceof EnderpearlItem) {
             UseCooldown pearlComponent = new UseCooldown(0.01F);
             this.applyComponents(DataComponentPatch.builder().set(DataComponents.USE_COOLDOWN, pearlComponent).build());
         }
