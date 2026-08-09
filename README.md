@@ -1,5 +1,5 @@
 ![icon.png](icon.png)
-# Legacy Combat for 1.21.11
+# Legacy Combat for 26.2
 An [Ignite](https://github.com/vectrix-space/ignite) mod that ports the entirety of Minecraft 1.8.9's combat mechanics to the latest version. It uses a combination of new components/attributes while also porting the old mechanics' code when necessary.
 
 ## Features

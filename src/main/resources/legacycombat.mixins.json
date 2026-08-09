@@ -3,7 +3,7 @@
   "minVersion": "0.8.7",
   "package": "me.kimovoid.legacycombat.mixin",
   "target": "@env(DEFAULT)",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "armor.CombatRulesMixin",
     "attackcooldown.ServerPlayerMixin",
@@ -18,6 +18,7 @@
     "knockback.LivingEntityMixin",
     "knockback.PlayerMixin",
     "misc.CraftServerMixin",
+    "misc.MinecraftServerMixin",
     "offhandfix.ServerPlayerGameModeMixin",
     "pearl.ThrownEnderpearlMixin",
     "projectiles.AbstractArrowMixin",

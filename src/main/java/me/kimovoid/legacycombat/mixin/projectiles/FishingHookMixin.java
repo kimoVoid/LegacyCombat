@@ -13,6 +13,7 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -55,15 +56,16 @@ public abstract class FishingHookMixin extends Entity {
             at = @At(
                     value = "FIELD",
                     target = "Lnet/minecraft/world/entity/projectile/FishingHook;hookedIn:Lnet/minecraft/world/entity/Entity;",
-                    ordinal = 2
+                    ordinal = 2,
+                    opcode = Opcodes.GETFIELD
             )
     )
-    private Entity removePlayerPull(FishingHook instance, @Local LocalIntRef i) {
-        if (instance.hookedIn instanceof Player) {
-            i.set(3);
+    private Entity removePlayerPull(FishingHook instance, @Local LocalIntRef dmg) {
+        if (instance.getHookedIn() instanceof Player) {
+            dmg.set(3);
             return null;
         }
-        return instance.hookedIn;
+        return instance.getHookedIn();
     }
 
     @Redirect(

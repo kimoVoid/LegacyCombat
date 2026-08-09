@@ -22,7 +22,7 @@ import java.util.List;
 @Mixin(ChunkMap.TrackedEntity.class)
 public class TrackedEntityMixin {
 
-    @Shadow @Final Entity entity;
+    @Shadow @Final private Entity entity;
 
     @Redirect(
             method = "sendToTrackingPlayersAndSelf",

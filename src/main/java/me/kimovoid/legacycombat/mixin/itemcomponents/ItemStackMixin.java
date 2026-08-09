@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
 
-    @Shadow public abstract void applyComponents(DataComponentPatch dataComponentPatch);
+    @Shadow public abstract void applyComponents(DataComponentPatch patch);
     @Shadow public abstract Item getItem();
     @Shadow public abstract DataComponentMap getComponents();
 
@@ -31,7 +31,7 @@ public abstract class ItemStackMixin {
                     "<init>(Lnet/minecraft/world/level/ItemLike;I)V",
                     "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/DataComponentPatch;)V",
                     "<init>(Ljava/lang/Void;)V",
-                    "<init>(Lnet/minecraft/world/level/ItemLike;ILnet/minecraft/core/component/PatchedDataComponentMap;)V"
+                    "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V"
             },
             at = @At("TAIL")
     )

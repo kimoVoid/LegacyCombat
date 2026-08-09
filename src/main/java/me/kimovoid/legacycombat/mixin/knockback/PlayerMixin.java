@@ -27,26 +27,29 @@ public abstract class PlayerMixin extends LivingEntity {
             method = "causeExtraKnockback",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/entity/Entity;Lio/papermc/paper/event/entity/EntityKnockbackEvent$Cause;)V",
+                    target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZLnet/minecraft/world/entity/Entity;Lio/papermc/paper/event/entity/EntityKnockbackEvent$Cause;)V",
                     ordinal = 0
             )
     )
-    private void setExtraKb(LivingEntity instance, double amount, double x, double y, Entity attacker, EntityKnockbackEvent.Cause cause) {
+    private void setExtraKb(LivingEntity instance, double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect, Entity attacker, EntityKnockbackEvent.Cause eventCause) {
         instance.push(
-                -Mth.sin(this.getYRot() * 0.017453292F) * amount * LegacyCombat.CONFIG.kbExtraHorizontal,
+                -Mth.sin(this.getYRot() * 0.017453292F) * power * LegacyCombat.CONFIG.kbExtraHorizontal,
                 LegacyCombat.CONFIG.kbExtraVertical,
-                Mth.cos(this.getYRot() * 0.017453292F) * amount * LegacyCombat.CONFIG.kbExtraHorizontal,
+                Mth.cos(this.getYRot() * 0.017453292F) * power * LegacyCombat.CONFIG.kbExtraHorizontal,
                 attacker
         );
     }
 
     @ModifyArg(
             method = "attack",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;causeExtraKnockback(Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/phys/Vec3;)V"),
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/player/Player;causeExtraKnockback(Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/damagesource/DamageSource;FZ)V"
+            ),
             index = 1
     )
-    private float setSprintKb(float original, @Local(argsOnly = true) Entity target, @Local(name = "damageSource") DamageSource damageSource, @Local(name = "flag") boolean flag) {
+    private float setSprintKb(float original, @Local(argsOnly = true) Entity target, @Local(name = "damageSource") DamageSource damageSource, @Local(name = "knockbackAttack") boolean knockbackAttack) {
         float sprintKb = (float) LegacyCombat.CONFIG.kbExtraSprint;
-        return this.getKnockback(target, damageSource) + (flag ? sprintKb : 0.0F);
+        return this.getKnockback(target, damageSource) + (knockbackAttack ? sprintKb : 0.0F);
     }
 }
