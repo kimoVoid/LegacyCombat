@@ -41,20 +41,20 @@ public abstract class LivingEntityMixin {
             method = "hurtServer",
             at = @At(
                     value = "FIELD",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;invulnerableTime:I",
+                    target = "Lnet/minecraft/world/entity/LivingEntity;invulnerableDuration:I",
                     opcode = Opcodes.GETFIELD,
                     ordinal = 0
             )
     )
     private int applyDynamicHitreg(LivingEntity instance, @Local(argsOnly = true) float damage) {
         if (damage <= this.lastHurt || !LegacyCombat.CONFIG.dynamicHitreg) {
-            return instance.invulnerableTime;
+            return instance.invulnerableDuration;
         }
 
         /*
           If the damage dealt is higher than the last damage taken, give the
           invulnerability timer a margin to apply a real hit so it feels faster.
          */
-        return instance.invulnerableTime - LegacyCombat.CONFIG.dynamicHitregMargin;
+        return instance.invulnerableDuration - LegacyCombat.CONFIG.dynamicHitregMargin;
     }
 }
